@@ -1,0 +1,23 @@
+# od_pairs.txt — named fixture set "salt-spring-od-v1" for the route crate (C2X-043).
+# Graph: the island_graph used by the crate's unit tests (nodes + legs with grades),
+# reproduced here as data so the run is reproducible from the repo alone.
+# node <id> <lat> <lon>
+node ganges 48.8541 -123.4994
+node fulford 48.7677 -123.4500
+node vesuvius 48.8862 -123.5572
+node longharbour 48.8594 -123.4750
+node isolated 48.9000 -123.4000
+# leg <a> <b> <grade>
+leg ganges fulford 0.9
+leg ganges longharbour 0.05
+leg longharbour fulford 0.05
+leg ganges vesuvius 0.3
+# pair <from> <to> <profile:direct|pedicab>
+pair ganges fulford pedicab
+pair ganges fulford direct
+pair ganges vesuvius pedicab
+pair ganges vesuvius direct
+pair fulford vesuvius pedicab
+pair vesuvius longharbour direct
+pair ganges isolated direct
+pair isolated fulford pedicab
