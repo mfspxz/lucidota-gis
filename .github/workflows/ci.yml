@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-and-core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GIS
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: gis
+          persist-credentials: false
+      - name: Checkout pinned public organelles
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: mfspxz/lucidota-organelles
+          ref: b5a0f4b149e58ec8c37aca15995075768b0c9356
+          path: organelles
+          persist-credentials: false
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.101.0 --profile minimal
+      - name: Check locked workspace
+        working-directory: gis
+        run: cargo +1.101.0 check --workspace --all-targets --locked
+      - name: Exercise core geometry and export libraries
+        working-directory: gis
+        run: cargo +1.101.0 test --locked -p geo_core -p map_export
